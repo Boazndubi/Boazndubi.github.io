@@ -11,7 +11,8 @@ type Badge = {
   sub: string;
   Icon: IconType;
   tint: string;
-  pos: string;
+  phonePos: string; // position on phones
+  pos: string; // position on wide screens (1280px and up)
   // Optional: path to an official logo you downloaded, e.g. "/logos/mpesa.png"
   logo?: string;
 };
@@ -22,59 +23,59 @@ const badges: Badge[] = [
     sub: "STK Push payments",
     Icon: LuWallet,
     tint: "#2E9E4F",
-    pos: "left-[calc(50%-540px)] top-[430px]",
+    phonePos: "left-2 top-[385px]",
+    pos: "xl:left-[calc(50%-540px)] xl:top-[430px]",
   },
   {
     label: "SMS alerts",
     sub: "Africa's Talking",
     Icon: LuMessageSquare,
     tint: "#2563EB",
-    pos: "left-[calc(50%-520px)] top-[650px]",
+    phonePos: "left-2 top-[525px]",
+    pos: "xl:left-[calc(50%-520px)] xl:top-[650px]",
   },
   {
     label: "Safaricom",
     sub: "Daraja API",
     Icon: LuSmartphoneNfc,
     tint: "#2E9E4F",
-    pos: "left-[calc(50%+330px)] top-[400px]",
+    phonePos: "right-2 top-[425px]",
+    pos: "xl:right-auto xl:left-[calc(50%+330px)] xl:top-[400px]",
   },
   {
     label: "Next.js",
     sub: "Fast, modern web",
     Icon: SiNextdotjs,
     tint: "#121212",
-    pos: "left-[calc(50%+300px)] top-[650px]",
+    phonePos: "right-2 top-[585px]",
+    pos: "xl:right-auto xl:left-[calc(50%+300px)] xl:top-[650px]",
   },
 ];
 
-const shadow = "shadow-[0_10px_30px_rgba(0,0,0,0.12)]";
-const edgeFade = "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)";
-
-function BadgeContent({ badge, small = false }: { badge: Badge; small?: boolean }) {
+function BadgeContent({ badge }: { badge: Badge }) {
   const { label, sub, Icon, tint, logo } = badge;
   return (
     <>
       <span
-        className={`flex items-center justify-center rounded-full ${
-          small ? "h-9 w-9" : "h-10 w-10"
-        }`}
+        className="flex h-8 w-8 items-center justify-center rounded-full xl:h-10 xl:w-10"
         style={{ backgroundColor: `${tint}1A` }}
       >
         {logo ? (
-          <Image src={logo} alt="" width={26} height={26} />
+          <Image src={logo} alt="" width={26} height={26} className="h-5 w-5 xl:h-[26px] xl:w-[26px]" />
         ) : (
-          <Icon aria-hidden="true" size={small ? 18 : 20} color={tint} />
+          <Icon aria-hidden="true" size={20} color={tint} className="h-[17px] w-[17px] xl:h-5 xl:w-5" />
         )}
       </span>
       <span className="leading-tight">
-        <span className="block text-[15px] font-semibold">{label}</span>
-        <span className="block text-xs text-muted">{sub}</span>
+        <span className="block text-[13px] font-semibold xl:text-[15px]">{label}</span>
+        <span className="hidden text-xs text-muted xl:block">{sub}</span>
       </span>
     </>
   );
 }
 
-// Wide screens (1280px and up): badges float around the photo.
+// Phones: small badges around the photo. Wide screens (1280px and up): larger badges.
+// Tablets in between keep the hero uncluttered.
 export default function FloatingBadges() {
   return (
     <>
@@ -82,7 +83,7 @@ export default function FloatingBadges() {
         <motion.div
           key={badge.label}
           initial={{ opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+          animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
           whileHover={{ scale: 1.06 }}
           transition={{
             opacity: { duration: 0.6, delay: 1.3 + i * 0.15 },
@@ -94,39 +95,11 @@ export default function FloatingBadges() {
               delay: 1.6 + i * 0.3,
             },
           }}
-          className={`absolute z-[4] hidden select-none items-center gap-3 rounded-full bg-white py-2.5 pl-2.5 pr-5 xl:flex ${shadow} ${badge.pos}`}
+          className={`absolute z-[4] flex select-none items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:hidden xl:flex xl:gap-3 xl:py-2.5 xl:pl-2.5 xl:pr-5 xl:shadow-[0_10px_30px_rgba(0,0,0,0.12)] ${badge.phonePos} ${badge.pos}`}
         >
           <BadgeContent badge={badge} />
         </motion.div>
       ))}
     </>
-  );
-}
-
-// Phones and tablets (under 1280px): the same badges in a slow scrolling strip.
-export function BadgeStrip() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 1.1 }}
-      className="marquee absolute inset-x-0 bottom-[160px] z-[4] overflow-hidden py-3 md:bottom-[86px] xl:hidden"
-      style={{ WebkitMaskImage: edgeFade, maskImage: edgeFade }}
-    >
-      <div className="marquee-track flex w-max">
-        {[0, 1].map((copy) => (
-          <div key={copy} aria-hidden={copy === 1} className="flex gap-3 pr-3">
-            {badges.map((badge) => (
-              <div
-                key={badge.label}
-                className={`flex select-none items-center gap-2.5 rounded-full bg-white py-2 pl-2 pr-4 ${shadow}`}
-              >
-                <BadgeContent badge={badge} small />
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    </motion.div>
   );
 }
