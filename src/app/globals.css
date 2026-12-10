@@ -25,3 +25,23 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+.dot-grid {
+  background-image: radial-gradient(rgba(18, 18, 18, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 38% 46% at 50% 62%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 38% 46% at 50% 62%, #000 20%, transparent 100%);
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.55; scale: 1; }
+  50% { opacity: 0.9; scale: 1.08; }
+}
+
+.glow {
+  animation: glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; }
+}
