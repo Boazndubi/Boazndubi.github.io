@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import FloatingBadges, { BadgeStrip } from "./FloatingBadges";
+import FloatingBadges from "./FloatingBadges";
 import MenuButton from "./MenuButton";
 
 // When you have a background-removed PNG, save it as public/boaz-cutout.png
@@ -37,6 +37,24 @@ const rise = (delay: number, distance = 28) => ({
 
 const button =
   "transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]";
+
+function StackLogos({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="flex shrink-0">
+      {stack.map(({ name, Icon, color }, i) => (
+        <span
+          key={name}
+          title={name}
+          className={`flex items-center justify-center rounded-full border-2 border-bg bg-white ${
+            compact ? "h-[38px] w-[38px]" : "h-[46px] w-[46px]"
+          } ${i > 0 ? "-ml-3" : ""}`}
+        >
+          <Icon aria-hidden="true" size={compact ? 18 : 22} color={color} />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -66,7 +84,7 @@ export default function Hero() {
       id="home"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative h-[860px] overflow-hidden md:h-[940px]"
+      className="relative h-[980px] overflow-hidden md:h-[940px]"
       style={{
         background:
           "radial-gradient(ellipse 52% 66% at 50% 64%, var(--accent) 0%, color-mix(in srgb, var(--accent) 33%, transparent) 38%, transparent 72%), #F6EBE0",
@@ -76,7 +94,7 @@ export default function Hero() {
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 z-0" />
       <div
         aria-hidden="true"
-        className="glow pointer-events-none absolute left-1/2 top-[330px] z-0 hidden h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-accent/40 blur-[90px] md:block"
+        className="glow pointer-events-none absolute left-1/2 top-[330px] z-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-accent/40 blur-[70px] md:h-[520px] md:w-[520px] md:blur-[90px]"
       />
 
       {/* Top bar */}
@@ -100,11 +118,13 @@ export default function Hero() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className={`hidden rounded-full bg-ink px-6 py-3.5 font-medium text-bg sm:block ${button}`}
+            className={`rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-bg md:px-6 md:py-3.5 md:text-base ${button}`}
           >
-            Let&apos;s Connect ↗
+            Let&apos;s Connect &#8599;
           </a>
-          <MenuButton className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full bg-white md:h-12 md:w-12 ${button}`} />
+          <MenuButton
+            className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full bg-white md:h-12 md:w-12 ${button}`}
+          />
         </div>
       </motion.div>
 
@@ -116,7 +136,7 @@ export default function Hero() {
         <div className="flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-[13px] md:px-5 md:py-2.5 md:text-[15px]">
           <span className="block h-2 w-2 bg-accent" />
           Independent developer
-          <span className="text-muted">·</span>
+          <span className="text-muted">&#183;</span>
           Based in Kenya
         </div>
       </motion.div>
@@ -179,6 +199,9 @@ export default function Hero() {
         Hi!
       </motion.div>
 
+      {/* Floating badges (phones and wide screens) */}
+      <FloatingBadges />
+
       {/* Left side (desktop) */}
       <motion.div
         {...rise(0.9)}
@@ -192,19 +215,7 @@ export default function Hero() {
         {...rise(0.95)}
         className="absolute left-14 top-[738px] z-[4] hidden w-[420px] items-center gap-4 lg:flex"
       >
-        <div className="flex">
-          {stack.map(({ name, Icon, color }, i) => (
-            <span
-              key={name}
-              title={name}
-              className={`flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-white ${
-                i > 0 ? "-ml-3" : ""
-              }`}
-            >
-              <Icon aria-hidden="true" size={22} color={color} />
-            </span>
-          ))}
-        </div>
+        <StackLogos />
         <p className="text-[15px] leading-snug">
           <b className="font-semibold">TypeScript, React, Node, Postgres.</b>
           <br />
@@ -212,14 +223,10 @@ export default function Hero() {
         </p>
       </motion.div>
 
-      {/* Floating badges (wide screens only) */}
-      <FloatingBadges />
-      <BadgeStrip />
-
-      {/* Intro text */}
+      {/* Intro text (desktop) */}
       <motion.p
         {...rise(0.9)}
-        className="absolute inset-x-5 bottom-[88px] z-[4] text-base leading-snug md:inset-x-auto md:bottom-auto md:right-14 md:top-[500px] md:w-[300px] md:text-[19px] md:leading-normal"
+        className="absolute right-14 top-[500px] z-[4] hidden w-[300px] text-[19px] leading-normal md:block"
       >
         I build full-stack web systems for Kenyan businesses: online stores,
         admin dashboards and M-Pesa payments.
@@ -230,8 +237,36 @@ export default function Hero() {
         href="#work"
         className={`absolute right-14 top-[720px] z-[4] hidden rounded-full bg-ink px-7 py-4 font-medium text-bg md:block ${button}`}
       >
-        View my work ↗
+        View my work &#8599;
       </motion.a>
+
+      {/* Phone: the same content as the desktop sides, stacked under the photo */}
+      <motion.div {...rise(0.9)} className="absolute inset-x-5 top-[704px] z-[4] md:hidden">
+        <p className="text-base leading-snug">
+          I build full-stack web systems for Kenyan businesses: online stores,
+          admin dashboards and M-Pesa payments.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-sm">
+            <span className="block h-2 w-2 bg-accent" />
+            Open to full-time roles
+          </span>
+          <a
+            href="#work"
+            className={`rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg ${button}`}
+          >
+            View my work &#8599;
+          </a>
+        </div>
+        <div className="mt-5 flex items-center gap-3">
+          <StackLogos compact />
+          <p className="text-[13px] leading-snug">
+            <b className="font-semibold">TypeScript, React, Node, Postgres.</b>
+            <br />
+            <span className="text-muted">M-Pesa payments and SMS built in.</span>
+          </p>
+        </div>
+      </motion.div>
 
       {/* Small label */}
       <motion.div
