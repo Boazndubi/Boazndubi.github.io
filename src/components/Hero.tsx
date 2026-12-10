@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { SiTypescript, SiReact, SiNodedotjs, SiPostgresql } from "react-icons/si";
+import type { IconType } from "react-icons";
 import {
   motion,
   useMotionValue,
@@ -13,6 +15,13 @@ import {
 // and change these two lines to: "/boaz-cutout.png" and true
 const PHOTO = "/boaz.jpg";
 const IS_CUTOUT = false;
+
+const stack: { name: string; Icon: IconType; color: string }[] = [
+  { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+  { name: "React", Icon: SiReact, color: "#61DAFB" },
+  { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
+];
 
 const mask =
   "radial-gradient(ellipse 50% 54% at 50% 48%, #000 58%, transparent 100%)";
@@ -181,10 +190,17 @@ export default function Hero() {
         className="absolute left-14 top-[738px] z-[4] hidden w-[420px] items-center gap-4 lg:flex"
       >
         <div className="flex">
-          <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-[#3178C6] text-sm font-semibold text-white">TS</span>
-          <span className="-ml-3 flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-[#61DAFB] text-sm font-semibold text-ink">Re</span>
-          <span className="-ml-3 flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-[#2F7A32] text-sm font-semibold text-white">No</span>
-          <span className="-ml-3 flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-[#336791] text-sm font-semibold text-white">Pg</span>
+          {stack.map(({ name, Icon, color }, i) => (
+            <span
+              key={name}
+              title={name}
+              className={`flex h-[46px] w-[46px] items-center justify-center rounded-full border-2 border-bg bg-white ${
+                i > 0 ? "-ml-3" : ""
+              }`}
+            >
+              <Icon aria-hidden="true" size={22} color={color} />
+            </span>
+          ))}
         </div>
         <p className="text-[15px] leading-snug">
           <b className="font-semibold">TypeScript, React, Node, Postgres.</b>
