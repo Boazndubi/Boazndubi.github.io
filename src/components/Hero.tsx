@@ -10,6 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import FloatingBadges from "./FloatingBadges";
 
 // When you have a background-removed PNG, save it as public/boaz-cutout.png
 // and change these two lines to: "/boaz-cutout.png" and true
@@ -70,6 +71,13 @@ export default function Hero() {
           "radial-gradient(ellipse 52% 66% at 50% 64%, var(--accent) 0%, color-mix(in srgb, var(--accent) 33%, transparent) 38%, transparent 72%), #F6EBE0",
       }}
     >
+      {/* Dot grid and glow behind the photo */}
+      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 z-0" />
+      <div
+        aria-hidden="true"
+        className="glow pointer-events-none absolute left-1/2 top-[330px] z-0 hidden h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-accent/40 blur-[90px] md:block"
+      />
+
       {/* Top bar */}
       <motion.div
         {...rise(0.1, -16)}
@@ -208,6 +216,9 @@ export default function Hero() {
           <span className="text-muted">M-Pesa payments and SMS built in.</span>
         </p>
       </motion.div>
+
+      {/* Floating badges (wide screens only) */}
+      <FloatingBadges />
 
       {/* Intro text */}
       <motion.p
