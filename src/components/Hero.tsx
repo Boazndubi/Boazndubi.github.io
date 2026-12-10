@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import FloatingBadges from "./FloatingBadges";
+import FloatingBadges, { BadgeStrip } from "./FloatingBadges";
 import MenuButton from "./MenuButton";
 
 // When you have a background-removed PNG, save it as public/boaz-cutout.png
@@ -66,7 +66,7 @@ export default function Hero() {
       id="home"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative h-[780px] overflow-hidden md:h-[940px]"
+      className="relative h-[860px] overflow-hidden md:h-[940px]"
       style={{
         background:
           "radial-gradient(ellipse 52% 66% at 50% 64%, var(--accent) 0%, color-mix(in srgb, var(--accent) 33%, transparent) 38%, transparent 72%), #F6EBE0",
@@ -214,6 +214,7 @@ export default function Hero() {
 
       {/* Floating badges (wide screens only) */}
       <FloatingBadges />
+      <BadgeStrip />
 
       {/* Intro text */}
       <motion.p
