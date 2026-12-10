@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import FloatingBadges from "./FloatingBadges";
+import MenuButton from "./MenuButton";
 
 // When you have a background-removed PNG, save it as public/boaz-cutout.png
 // and change these two lines to: "/boaz-cutout.png" and true
@@ -103,13 +104,7 @@ export default function Hero() {
           >
             Let&apos;s Connect ↗
           </a>
-          <button
-            aria-label="Open menu"
-            className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full bg-white md:h-12 md:w-12 ${button}`}
-          >
-            <span className="block h-0.5 w-[18px] bg-ink" />
-            <span className="block h-0.5 w-[18px] bg-ink" />
-          </button>
+          <MenuButton className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full bg-white md:h-12 md:w-12 ${button}`} />
         </div>
       </motion.div>
 
